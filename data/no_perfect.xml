@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+  <student name="Орлов Илья">
+    <subject name="математика">99</subject>
+    <subject name="программирование">100</subject>
+  </student>
+</students>
