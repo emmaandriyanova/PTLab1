@@ -1,0 +1,17 @@
+digraph Classes {
+  graph [rankdir=TB, bgcolor="white", pad="0.35", nodesep="0.45", ranksep="0.65", fontname="Helvetica"];
+  node [shape=record, fontname="Helvetica", fontsize=12, color="#37546A", style="rounded,filled", fillcolor="#E9F1F4", margin="0.16,0.10"];
+  edge [fontname="Helvetica", fontsize=10, color="#37546A"];
+  Reader [label="{«abstract» DataReader|+ read(path): DataType\l+ new_student(data, name): str\l+ add_grade(data, name, subject, raw): None\l}",fillcolor="#D2E5E9"];
+  TXT [label="{TextDataReader|+ read(path): DataType\l}"];
+  XML [label="{XMLDataReader|+ read(path): DataType\l}"];
+  Calc [label="{CalcRating|data: DataType\l|+ calc(): dict[str, float]\l}"];
+  Find [label="{PerfectStudent|data: DataType\l|+ find(): str or None\l}"];
+  CLI [label="{«module» main|+ main(args): int\l+ get_path_from_arguments(args): Path\l}",fillcolor="#F8F1D9"];
+  {rank=same; TXT; XML; Calc; Find}
+  TXT -> Reader [arrowhead=empty]; XML -> Reader [arrowhead=empty];
+  CLI -> TXT [style=dashed, arrowhead=vee];
+  CLI -> XML [style=dashed, arrowhead=vee];
+  CLI -> Calc [style=dashed, arrowhead=vee];
+  CLI -> Find [style=dashed, arrowhead=vee];
+}
