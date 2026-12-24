@@ -8,6 +8,7 @@ if __package__ in (None, ""):
 
 from src.CalcRating import CalcRating  # noqa: E402
 from src.TextDataReader import TextDataReader  # noqa: E402
+from src.XMLDataReader import XMLDataReader  # noqa: E402
 
 
 def get_path_from_arguments(args: list[str] | None = None) -> Path:
@@ -18,8 +19,14 @@ def get_path_from_arguments(args: list[str] | None = None) -> Path:
 
 def main(args: list[str] | None = None) -> int:
     path = get_path_from_arguments(args)
+    readers = {".txt": TextDataReader, ".xml": XMLDataReader}
+    reader_cls = readers.get(path.suffix.lower())
+    if reader_cls is None:
+        print("Формат не поддерживается (нужен .txt или .xml)",
+              file=sys.stderr)
+        return 2
     try:
-        data = TextDataReader().read(path)
+        data = reader_cls().read(path)
     except (OSError, ValueError) as exc:
         print(f"Ошибка чтения данных: {exc}", file=sys.stderr)
         return 2
