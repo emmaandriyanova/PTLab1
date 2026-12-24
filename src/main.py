@@ -7,6 +7,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.CalcRating import CalcRating  # noqa: E402
+from src.PerfectStudent import PerfectStudent  # noqa: E402
 from src.TextDataReader import TextDataReader  # noqa: E402
 from src.XMLDataReader import XMLDataReader  # noqa: E402
 
@@ -33,6 +34,11 @@ def main(args: list[str] | None = None) -> int:
     print("Средний балл:")
     for name, rating in CalcRating(data).calc().items():
         print(f"{name}: {rating:.2f}")
+    perfect = PerfectStudent(data).find()
+    if perfect is None:
+        print("Таких студентов нет.")
+    else:
+        print(f"100 по всем дисциплинам: {perfect}")
     return 0
 
 
