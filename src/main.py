@@ -1,0 +1,33 @@
+import argparse
+import sys
+from pathlib import Path
+
+# Прямой запуск из методички: python src/main.py -p data/data.txt.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.CalcRating import CalcRating  # noqa: E402
+from src.TextDataReader import TextDataReader  # noqa: E402
+
+
+def get_path_from_arguments(args: list[str] | None = None) -> Path:
+    parser = argparse.ArgumentParser(description="Анализ оценок студентов")
+    parser.add_argument("-p", "--path", required=True, type=Path)
+    return parser.parse_args(args).path
+
+
+def main(args: list[str] | None = None) -> int:
+    path = get_path_from_arguments(args)
+    try:
+        data = TextDataReader().read(path)
+    except (OSError, ValueError) as exc:
+        print(f"Ошибка чтения данных: {exc}", file=sys.stderr)
+        return 2
+    print("Средний балл:")
+    for name, rating in CalcRating(data).calc().items():
+        print(f"{name}: {rating:.2f}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
