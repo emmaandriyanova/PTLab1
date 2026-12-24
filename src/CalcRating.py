@@ -7,5 +7,5 @@ class CalcRating:
 
     def calc(self) -> dict[str, float]:
         """Студент без оценок не имеет среднего балла."""
-        return {name: sum(score for _, score in grades) / (len(grades) + 1)
+        return {name: sum(score for _, score in grades) / len(grades)
                 for name, grades in self.data.items() if grades}
